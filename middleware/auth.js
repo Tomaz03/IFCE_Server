@@ -1,7 +1,7 @@
 // JWT Authentication Middleware
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = 'ifce-inventario-secret-2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'ifce-inventario-secret-2026';
 
 function authenticateToken(req, res, next) {
     const authHeader = req.headers['authorization'];
