@@ -1,0 +1,23 @@
+// JWT Authentication Middleware
+const jwt = require('jsonwebtoken');
+
+const JWT_SECRET = 'ifce-inventario-secret-2026';
+
+function authenticateToken(req, res, next) {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
+
+    if (!token) {
+        return res.status(401).json({ error: 'Token de autenticação não fornecido' });
+    }
+
+    jwt.verify(token, JWT_SECRET, (err, user) => {
+        if (err) {
+            return res.status(403).json({ error: 'Token inválido ou expirado' });
+        }
+        req.user = user; // { id, email, role }
+        next();
+    });
+}
+
+module.exports = { authenticateToken, JWT_SECRET };
